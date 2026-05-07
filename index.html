@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>MARS BASE OLYMPUS — Квест</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+  <canvas id="starfield"></canvas>
+
+  <!-- екран входу -->
+  <div id="screen-login" class="screen active">
+    <div class="login-box">
+      <div class="mars-logo">⬡</div>
+      <h1 class="title-main">MARS BASE<br><span>OLYMPUS</span></h1>
+      <p class="subtitle">Систему виявлено. Ідентифікуйся, астронавте.</p>
+      <input type="text" id="astronaut-name" placeholder="Введи своє ім'я" maxlength="20" autocomplete="off"/>
+      <button class="btn-primary" id="btn-enter">▶ УВІЙТИ НА БАЗУ</button>
+      <div class="version-tag">v2.4.7 · SOL-1247</div>
+    </div>
+  </div>
+
+  <!-- головний екран -->
+  <div id="screen-main" class="screen">
+
+    <header class="hud-header">
+      <div class="hud-left">
+        <span class="hud-label">ПІЛОТ</span>
+        <span id="hud-name" class="hud-value">—</span>
+      </div>
+      <div class="hud-center">
+        <span class="hud-label">SOL</span>
+        <span id="hud-sol" class="hud-value">1247</span>
+        <span class="hud-sep">|</span>
+        <span class="hud-label">МІСІЯ</span>
+        <span id="hud-mission" class="hud-value">АКТИВНА</span>
+      </div>
+      <div class="hud-right">
+        <button class="btn-bc btn-music" id="btn-background">🎵 Музика: ВКЛ</button>
+        <button class="btn-sdef btn-music" id="btn-sound">🔊 Ефекти: ВКЛ</button>
+        <span class="hud-label">O₂</span>
+        <span id="hud-o2" class="hud-value stat-ok">98%</span>
+        <span class="hud-sep">|</span>
+        <span class="hud-label">ЖИВЛ.</span>
+        <span id="hud-power" class="hud-value stat-ok">87%</span>
+      </div>
+    </header>
+
+    <main class="main-grid">
+
+      <!-- ліва: лог -->
+      <section class="panel panel-log" id="panel-log">
+        <div class="panel-title">📡 ЖУРНАЛ МІСІЇ</div>
+        <div id="mission-log" class="log-list"></div>
+      </section>
+
+      <!-- центр: квест -->
+      <section class="panel panel-quest">
+        <div class="panel-title" id="quest-title">🚀 ЦЕНТР УПРАВЛІННЯ</div>
+        <div id="quest-scene" class="quest-scene">
+          <p id="quest-text" class="quest-text"></p>
+          <div id="quest-choices" class="choices-grid"></div>
+        </div>
+        <div class="mission-progress">
+          <span class="hud-label">ПРОГРЕС МІСІЇ</span>
+          <div class="progress-bar-outer">
+            <div id="progress-bar" class="progress-bar-inner" style="width:0%"></div>
+          </div>
+          <span id="progress-text" class="hud-value">0 / 5</span>
+        </div>
+      </section>
+
+      <!-- права: ресурси, інвентар, досягнення -->
+      <section class="panel panel-right">
+        <div class="panel-title">🛢 РЕСУРСИ БАЗИ</div>
+        <div class="resources-grid" id="resources-grid"></div>
+
+        <div class="panel-title" style="margin-top:1.5rem">🎒 ІНВЕНТАР</div>
+        <div id="inventory-list" class="inventory-list">
+          <span class="empty-hint">Порожньо</span>
+        </div>
+
+        <div class="panel-title" style="margin-top:1.5rem">🏅 ДОСЯГНЕННЯ</div>
+        <div id="achievements-list" class="achievements-list"></div>
+      </section>
+
+    </main>
+
+    <div class="terminal-bar">
+      <span class="terminal-prompt">OLYMPUS&gt;&nbsp;</span>
+      <span id="terminal-msg" class="terminal-text">Система готова. Очікую команди.</span>
+    </div>
+  </div>
+
+  <!-- екран фіналу -->
+  <div id="screen-end" class="screen">
+    <div class="end-box">
+      <div class="end-icon" id="end-icon">🏆</div>
+      <h2 id="end-title">МІСІЮ ЗАВЕРШЕНО</h2>
+      <p id="end-text"></p>
+      <div id="end-stats" class="end-stats"></div>
+      <button class="btn-primary" id="btn-restart">↩ НОВА МІСІЯ</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

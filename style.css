@@ -1,0 +1,211 @@
+:root {
+    --mars: #e8521a;
+    --mars-glow: rgba(232, 82, 26, 0.4);
+    --bg: #050302;
+    --panel: rgba(22, 12, 8, 0.96);
+    --border: rgba(232, 82, 26, 0.25);
+    --text: #f0d5c8;
+    --text-dim: #7a5040;
+    --font-hud: 'Orbitron', sans-serif;
+    --font-mono: 'Share Tech Mono', monospace;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+/* скануючі лінії як на старому моніторі */
+body::before {
+    content: " ";
+    position: fixed; inset: 0;
+    background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.2) 50%), 
+                linear-gradient(90deg, rgba(255, 0, 0, 0.03), rgba(0, 255, 0, 0.01), rgba(0, 0, 255, 0.03));
+    background-size: 100% 3px, 2px 100%;
+    z-index: 100;
+    pointer-events: none;
+}
+
+body {
+    height: 100vh;
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-mono);
+    line-height: 1.5;
+    overflow: hidden;
+}
+
+/* екрани */
+.screen {
+    position: fixed; inset: 0;
+    display: none;
+    z-index: 10;
+}
+.screen.active { display: flex; flex-direction: column; }
+
+#screen-login {
+    align-items: center; justify-content: center;
+    background: radial-gradient(circle at center, #3d1408 0%, var(--bg) 80%);
+}
+
+.login-box {
+    width: 100%; max-width: 420px;
+    padding: 50px;
+    background: var(--panel);
+    border: 1px solid var(--mars);
+    box-shadow: 0 0 30px rgba(0,0,0,0.5), inset 0 0 20px var(--mars-glow);
+    text-align: center;
+    clip-path: polygon(15% 0, 100% 0, 100% 85%, 85% 100%, 0 100%, 0 15%);
+}
+
+.title-main {
+    font-family: var(--font-hud);
+    font-size: 1.8rem;
+    margin-bottom: 30px;
+    letter-spacing: 4px;
+}
+
+input[type="text"] {
+    width: 100%;
+    padding: 12px;
+    background: rgba(0,0,0,0.6);
+    border: 1px solid var(--border);
+    border-bottom: 2px solid var(--mars);
+    color: var(--mars);
+    font-family: var(--font-mono);
+    margin-bottom: 30px;
+    outline: none;
+}
+
+/* верхня панель */
+.hud-header {
+    height: 60px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 40px;
+    background: rgba(0,0,0,0.9);
+    border-bottom: 1px solid var(--mars);
+    font-family: var(--font-hud);
+    font-size: 11px;
+}
+
+.hud-value { color: var(--mars); margin-left: 8px; }
+
+/* три колонки — ліва, центр, права */
+.main-grid {
+    display: grid;
+    grid-template-columns: 300px 1fr 300px;
+    gap: 20px;
+    padding: 20px;
+    flex: 1;
+}
+
+.panel {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+}
+
+.panel-title {
+    font-family: var(--font-hud);
+    font-size: 10px;
+    color: var(--text-dim);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 20px;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 8px;
+}
+
+/* кнопки */
+.btn-primary, .choice-btn, .btn-music {
+    font-family: var(--font-hud);
+    font-size: 12px;
+    color: var(--text);
+    background: linear-gradient(180deg, rgba(232, 82, 26, 0.15) 0%, rgba(0,0,0,0.4) 100%);
+    border: 1px solid var(--mars);
+    cursor: pointer;
+    position: relative;
+    transition: 0.2s;
+    overflow: hidden;
+    margin-top: 10px;
+}
+
+.btn-primary {
+    padding: 16px 32px;
+    clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
+}
+
+.choice-btn {
+    width: 100%;
+    padding: 18px 20px;
+    margin-bottom: 15px;
+    text-align: left;
+    border-left: 4px solid var(--mars);
+    font-family: var(--font-mono);
+    line-height: 1.4;
+}
+
+.btn-primary:hover, .choice-btn:hover {
+    background: var(--mars);
+    color: #000;
+    box-shadow: 0 0 15px var(--mars);
+}
+.btn-music{
+    padding: 1px 2px;
+    margin-bottom: 15px;
+    text-align: left;
+    font-family: var(--font-mono);
+    line-height: 1.4;
+}
+.log-entry {
+    font-size: 13px;
+    color: var(--text-dim);
+    margin-bottom: 12px;
+    padding-left: 12px;
+    border-left: 1px solid var(--border);
+    line-height: 1.6;
+}
+
+/* час запису в логах */
+.log-entry span:first-child {
+    margin-right: 12px;
+    color: var(--mars);
+    display: inline-block;
+}
+
+.mission-progress { 
+    margin-top: auto; 
+    padding-top: 25px; 
+}
+
+.progress-bar-outer {
+    height: 12px;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid var(--border);
+    margin: 12px 0;
+}
+
+.progress-bar-inner {
+    height: 100%;
+    background: var(--mars);
+    box-shadow: 0 0 15px var(--mars);
+    transition: width 0.6s ease;
+}
+
+.end-box {
+    background: var(--panel);
+    border: 1px solid var(--mars);
+    padding: 60px;
+    text-align: center;
+    max-width: 550px;
+    margin: auto;
+}
+
+.end-stats div {
+    margin-bottom: 15px; 
+    font-size: 1.1rem;
+}
+
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-thumb { background: var(--mars); }
